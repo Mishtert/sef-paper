@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "SEF: A Multi-Agent Orchestration Framework for Parallel SDLC Execution"
+type: dataset
+authors:
+  - family-names: T
+    given-names: Mishtert
+    orcid: "https://orcid.org/0009-0000-0060-0610"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "SEF: A Multi-Agent Orchestration Framework for Parallel SDLC Execution"
+  authors:
+    - family-names: T
+      given-names: Mishtert
+      orcid: "https://orcid.org/0009-0000-0060-0610"
+  doi: "10.5281/zenodo.18410037"
+  url: "https://doi.org/10.5281/zenodo.18410037"
+  year: 2026
+  month: 1
+  publisher:
+    name: Zenodo
+  status: preprint

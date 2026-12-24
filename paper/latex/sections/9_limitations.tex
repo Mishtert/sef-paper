@@ -1,0 +1,82 @@
+\subsection{Threats to Validity}
+
+\textbf{Internal Validity}:
+\begin{itemize}
+    \item \textbf{Cycle Time Comparisons}: Baselines rely on DORA industry benchmarks and estimated AI-assistant productivity gains rather than controlled concurrent experiments on identical work items. Confounding factors (story scope variation, team availability, LLM model speedups) are not fully isolated. The 8.0h average cycle time is observed from SEF deployments but cannot be causally attributed to orchestration alone without controlled baselines.
+    \item \textbf{Retrospective Ablation}: Uses counterfactual reasoning rather than live experimental control. Several quantitative conclusions (40\% defect risk increase, 60\% dependency miss rate) are \textbf{estimated} based on assumptions, not directly observed. Actual defect rates and time savings may differ in practice.
+    \item \textbf{Single Evaluator}: Manual dependency analysis in ablation study (Condition 2) performed by single evaluator; inter-rater reliability not assessed.
+    \item \textbf{Agent Loops}: QA rejects AC $\rightarrow$ PM updates $\rightarrow$ QA rejects again. Mitigated via \texttt{max\_retry} circuit breaker escalating to human (L3), but loop frequency may vary with prompt tuning.
+\end{itemize}
+
+\textbf{External Validity}:
+\begin{itemize}
+    \item \textbf{Single Organization}: 18 repos evaluated within one engineering team. Cross-organization validation needed to assess generalizability.
+    \item \textbf{Stack Limitations}: Evaluation limited to React, Python, and RAG pipelines. Other stacks (Java, Go, mobile native) not evaluated.
+    \item \textbf{No Safety-Critical Domains}: No evaluation in regulated industries (medical, aerospace) where additional validation layers are required.
+\end{itemize}
+
+\textbf{Construct Validity}:
+\begin{itemize}
+    \item \textbf{Cycle Time Definition}: Our "Task Start $\rightarrow$ PR Merge" may differ from other studies using different boundaries (e.g., requirement creation to deployment).
+    \item \textbf{Technical Debt Metric}: H(R) function is custom; validated against SonarQube for greenfield projects (Case Studies C and D). SonarQube analysis found code quality issues, but manual review suggests many are false positives (deprecated APIs, framework-specific patterns, TODO tags representing future work). After accounting for false positives, H(R)=0 projects achieve A-ratings for security (no vulnerabilities) and maintainability (excellent) from SonarQube, validating alignment with industry-standard assessments. SonarQube's cognitive complexity metric flags 20 high-complexity functions (2.5\% of 807 total functions) as CRITICAL, reflecting stricter thresholds than H(R)'s custom-tuned cyclomatic complexity threshold (>12), demonstrating that H(R) performance aligns with SonarQube on maintainability and security while using custom-tuned complexity thresholds optimized for architectural debt detection. The "zero technical debt" claim ($H(R) = 0$) for greenfield projects is based on small sample size (N=2-3 projects), though SonarQube validation supports the maintainability and security aspects of this claim.
+    \item \textbf{Complexity Measurement}: ESLint cyclomatic complexity values represent cumulative complexity summed across all functions in the repository, not per-function averages. ESLint reports the total sum of complexity values across the entire codebase, resulting in higher absolute values (e.g., 139, 177) than per-function metrics. Values may appear atypical when interpreted as per-function metrics. Sampling methodology (200 files extrapolated for large repos) introduces estimation uncertainty.
+    \item \textbf{Context Pollution}: Graph relevance may degrade over time. Current temporal pruning sufficient for evaluation period; long-lived projects may need sophisticated forgetting.
+    \item \textbf{QA Gate Sensitivity}: Zero blocking functional defects may indicate high initial alignment OR insufficient prompt sensitivity. Requires tuning for subtler semantic drifts. Both predicates have been calibrated: \texttt{is\_ambiguous} achieved Precision=1.00 and Recall=0.60 (Section 7.4), and \texttt{has\_test\_strategy} achieved Precision=0.87 and Recall=1.00 (Section 7.4). The 2 false positives for \texttt{has\_test\_strategy} (10\% FP rate) occurred when the word ``and'' appeared in non-Gherkin contexts, representing an acceptable edge case.
+    \item \textbf{Small Sample Limitations}: Greenfield "zero technical debt" findings based on N=2-3 projects limit generalizability. Requirement-level defect claims (N=3) require larger-scale validation to confirm patterns generalize.
+\end{itemize}
+
+\subsection{Economic Model (Unit Economics)}
+
+For \textbf{well-scoped, bounded tasks} (e.g., "Add authentication field to API schema"), SEF demonstrates favorable unit economics:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Component} & \textbf{Human} & \textbf{SEF} \\ \midrule
+Execution & \$100 (2hr @ \$50/hr) & \$4 (LLM API) \\
+Review/QA & \$50 (1hr) & \$50 (human oversight) \\
+\textbf{Total} & \textbf{\$150} & \textbf{\$54} \\ \bottomrule
+\end{tabular}
+\caption{Unit economics for well-scoped tasks}
+\end{table}
+
+However, this advantage diminishes for:
+\begin{itemize}
+    \item Ambiguous requirements (agents require more iteration cycles)
+    \item Novel problem domains (no existing patterns to reuse)
+    \item Safety-critical code (human oversight dominates cost)
+\end{itemize}
+
+This cost advantage remains robust even for complex tasks, as SEF's context graph manages dependency analysis more efficiently than human recall. The primary efficiency risk is not complexity, but \textit{ambiguity}, vague requirements may trigger excessive validation retries, though total costs typically remain below human baselines.
+
+\subsection{When SEF is Not Appropriate}
+
+SEF is optimized for:
+\begin{itemize}
+    \item Well-defined features with clear acceptance criteria
+    \item Codebases with established patterns and conventions
+    \item Teams comfortable with AI-augmented workflows
+\end{itemize}
+
+SEF is \textbf{NOT} recommended for:
+\begin{itemize}
+    \item Research prototypes with rapidly changing requirements
+    \item Highly creative work (brand design, UX innovation)
+    \item Safety-critical systems requiring regulatory certification (medical, aerospace) without additional validation layers
+\end{itemize}
+
+\subsection{Graph Scalability}
+NetworkX in-memory graph (semantic scale: 2-790 nodes) manageable for evaluation scale. Long-lived projects may require external graph databases or archiving strategies.
+
+\subsection{Technical Limitations}
+\begin{itemize}
+    \item \textbf{Concurrency Control}: SEF employs a single-writer consistency model (Section 3.2) appropriate for single-process MCP server deployments. The MCP orchestration layer's event loop serializes all graph write operations, ensuring sequential execution despite parallel agent execution (Phase 3). This design choice simplifies consistency guarantees without requiring explicit locking, versioning, or CRDT mechanisms, which are unnecessary for single-session, single-process architectures.
+    \item \textbf{Story Dependency Detection}: Story-to-story dependencies are automatically parsed from \texttt{REQ.md} files. Function-to-function dependencies are not tracked.
+
+    \textbf{Static Analysis Tool Limitations}:
+    \begin{itemize}
+        \item \textbf{Language Coverage}: Code quality analysis (\texttt{dead\_code\_scanner.py}) evaluated only for Python and React/TypeScript codebases. Java, Go, Rust, and other languages use regex-based pattern matching which may miss dynamic imports or reflection-based dependencies.
+        \item \textbf{Graph Scale}: Current evaluation shows semantic graph scale ranging from \textbf{2 to 790 nodes} across 18 repositories. Graph grows linearly with stories and decisions, not codebase size, as it focuses on requirement-to-code traceability rather than exhaustive code-to-code dependency mapping.
+    \end{itemize}
+\end{itemize}

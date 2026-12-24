@@ -1,0 +1,142 @@
+[
+  {
+    "id": "AC-G001",
+    "text": "Given a user is logged in, When they click the 'Save' button, Then the form data is persisted to the database.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "E2E test: Login, fill form, click Save, query DB for record."
+  },
+  {
+    "id": "AC-G002",
+    "text": "Given a CSV file is uploaded, When the file contains 1000 rows, Then all rows are imported successfully.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Unit test: Mock file upload, parse CSV, assert row count."
+  },
+  {
+    "id": "AC-G003",
+    "text": "Given a user enters a password, When the password is less than 8 characters, Then an error message is displayed.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Unit test: Submit form with short password, assert error message."
+  },
+  {
+    "id": "AC-G004",
+    "text": "Given an API request to /v1/users, When a valid Bearer token is provided, Then the response status is 200 OK.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Integration test: GET /v1/users with Bearer token, assert 200."
+  },
+  {
+    "id": "AC-G005",
+    "text": "Given a user is on the login page, When they enter valid credentials, Then they are redirected to the dashboard.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "E2E test: Navigate to login, enter creds, assert redirect URL."
+  },
+  {
+    "id": "AC-G006",
+    "text": "Given a search query is entered, When the query matches a title field, Then exact string matches are returned.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Integration test: Seed DB with 'Apple Pie', search 'Apple', assert hit."
+  },
+  {
+    "id": "AC-G007",
+    "text": "Given a 500 error occurs, When the error is caught, Then a 'Service Unavailable' modal is displayed.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Unit test: Mock API 500, verify modal appears in DOM."
+  },
+  {
+    "id": "AC-G008",
+    "text": "Given a data change event occurs, When the WebSocket receives the event, Then the dashboard updates within 1 second.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Integration test: Emit WebSocket event, measure DOM update time."
+  },
+  {
+    "id": "AC-G009",
+    "text": "Given a user uploads a file, When the file type is .csv, Then the file is accepted, And when the file type is .txt, Then the file is rejected.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Unit test: Test file picker with .csv (accept) and .txt (reject)."
+  },
+  {
+    "id": "AC-G010",
+    "text": "Given a user is authenticated, When they request user data, Then the response includes user ID and email.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "API test: GET /v1/user with auth, assert JSON contains id and email."
+  },
+  {
+    "id": "AC-G011",
+    "text": "Given a user enters invalid credentials, When they submit the login form, Then an error message is shown, And the user remains on the login page.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "E2E test: Enter wrong password, assert error, assert URL unchanged."
+  },
+  {
+    "id": "AC-G012",
+    "text": "Given a user clicks 'Delete', When they confirm the deletion, Then the item is removed from the database.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Integration test: Click delete, confirm, query DB to verify removal."
+  },
+  {
+    "id": "AC-G013",
+    "text": "The system should look good and be user friendly.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Manual review."
+  },
+  {
+    "id": "AC-G014",
+    "text": "The application must process data quickly.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Check logs."
+  },
+  {
+    "id": "AC-G015",
+    "text": "Make the system scalable.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Add more servers."
+  },
+  {
+    "id": "AC-G016",
+    "text": "The dashboard should update in real-time.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Watch screen."
+  },
+  {
+    "id": "AC-G017",
+    "text": "Search should return relevant results.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Search for 'apple' and see if fruits show up."
+  },
+  {
+    "id": "AC-G018",
+    "text": "The system should handle errors gracefully.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Trigger error."
+  },
+  {
+    "id": "AC-G019",
+    "text": "Ensure high code quality.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Run linter."
+  },
+  {
+    "id": "AC-G020",
+    "text": "Given a user, When they do something, Then something happens.",
+    "is_ambiguous": true,
+    "has_test_strategy": true,
+    "strategy_text": "Vague Gherkin format - has keywords but ambiguous."
+  }
+]

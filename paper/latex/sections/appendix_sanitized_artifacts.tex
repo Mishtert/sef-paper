@@ -1,0 +1,328 @@
+\section*{Sanitized Artifacts for Reproducibility}
+
+This appendix provides sanitized examples of operational artifacts to enable reproducibility testing. All identifiers, file paths, and proprietary content have been anonymized while preserving structural patterns and relationships.
+
+\subsection{Exemplar Log Entries}
+
+The following examples demonstrate the canonical schemas for each event type in \texttt{handoff\_log.jsonl}. These entries follow the formal definitions in Section 7.1.
+
+\subsubsection{Agent Activation}
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{"timestamp": "2026-01-15T10:00:00.000000+00:00", 
+ "event": "agent_activation", 
+ "user": "user-1", 
+ "agent": "product_manager"}
+
+{"timestamp": "2026-01-15T10:05:00.000000+00:00", 
+ "event": "agent_activation", 
+ "user": "user-1", 
+ "agent": "qa_lead"}
+
+{"timestamp": "2026-01-15T10:10:00.000000+00:00", 
+ "event": "agent_activation", 
+ "user": "user-1", 
+ "agent": "developer"}
+\end{lstlisting}
+
+\subsubsection{Ownership Transfer}
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{"timestamp": "2026-01-15T10:15:00.000000+00:00", 
+ "event": "ownership_transfer", 
+ "user": "user-1", 
+ "story_id": "STORY-001", 
+ "from_owner": "product_manager", 
+ "to_owner": "qa_lead", 
+ "reason": "AC validation required"}
+
+{"timestamp": "2026-01-15T10:20:00.000000+00:00", 
+ "event": "ownership_transfer", 
+ "user": "user-1", 
+ "story_id": "STORY-001", 
+ "from_owner": "qa_lead", 
+ "to_owner": "architect", 
+ "reason": "AC validated, proceeding to design"}
+\end{lstlisting}
+
+\subsubsection{Escalation}
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{"timestamp": "2026-01-15T10:25:00.000000+00:00", 
+ "event": "escalation", 
+ "user": "user-1", 
+ "level": "L1", 
+ "from_agent": "developer", 
+ "to_agents": ["architect"], 
+ "reason": "Architecture decision required for API design", 
+ "story_id": "STORY-002"}
+
+{"timestamp": "2026-01-15T10:30:00.000000+00:00", 
+ "event": "escalation", 
+ "user": "user-1", 
+ "level": "L3", 
+ "from_agent": "qa_lead", 
+ "to_agents": ["user"], 
+ "reason": "Validation gate exceeded retry limit", 
+ "story_id": "STORY-003"}
+\end{lstlisting}
+
+\subsubsection{Debt Logged}
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{"timestamp": "2026-01-15T10:35:00.000000+00:00", 
+ "event": "debt_logged", 
+ "user": "user-1", 
+ "debt_id": "DEBT-001", 
+ "location": "/path/to/project/src/auth_service.py:42", 
+ "debt_type": "CC001", 
+ "severity": "critical"}
+
+{"timestamp": "2026-01-15T10:36:00.000000+00:00", 
+ "event": "debt_logged", 
+ "user": "user-1", 
+ "debt_id": "DEBT-002", 
+ "location": "/path/to/project/src/utils.py:128", 
+ "debt_type": "E002", 
+ "severity": "high"}
+\end{lstlisting}
+
+\subsubsection{Phase Complete}
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{"timestamp": "2026-01-15T10:40:00.000000+00:00", 
+ "event": "phase_complete", 
+ "user": "user-1", 
+ "story_id": "STORY-001", 
+ "phase": "PHASE_1", 
+ "outcome": "passed", 
+ "next_phase": "PHASE_2"}
+
+{"timestamp": "2026-01-15T10:45:00.000000+00:00", 
+ "event": "phase_complete", 
+ "user": "user-1", 
+ "story_id": "STORY-001", 
+ "phase": "PHASE_2", 
+ "outcome": "passed", 
+ "next_phase": "PHASE_3"}
+\end{lstlisting}
+
+\subsubsection{Replan Triggered}
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{"timestamp": "2026-01-15T10:50:00.000000+00:00", 
+ "event": "replan_triggered", 
+ "user": "user-1", 
+ "story_id": "STORY-004", 
+ "trigger": "new_requirement", 
+ "impact": "scope_expansion"}
+\end{lstlisting}
+
+\subsection{Synthetic Benchmark Dataset}
+
+The following synthetic dataset demonstrates a complete story lifecycle with realistic event sequences. This dataset can be used to validate replication implementations.
+
+\subsubsection{Story STORY-001: User Authentication Feature}
+
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{"timestamp": "2026-01-15T10:00:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "product_manager"}
+{"timestamp": "2026-01-15T10:05:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-001", "phase": "PHASE_0", "outcome": "passed", "next_phase": "PHASE_1"}
+{"timestamp": "2026-01-15T10:10:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-001", "from_owner": "product_manager", "to_owner": "qa_lead", "reason": "AC validation required"}
+{"timestamp": "2026-01-15T10:15:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "qa_lead"}
+{"timestamp": "2026-01-15T10:20:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-001", "phase": "PHASE_2", "outcome": "passed", "next_phase": "PHASE_3"}
+{"timestamp": "2026-01-15T10:25:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-001", "from_owner": "qa_lead", "to_owner": "architect", "reason": "AC validated, proceeding to design"}
+{"timestamp": "2026-01-15T10:30:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "architect"}
+{"timestamp": "2026-01-15T10:35:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-001", "phase": "PHASE_3", "outcome": "passed", "next_phase": "PHASE_4"}
+{"timestamp": "2026-01-15T10:40:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-001", "from_owner": "architect", "to_owner": "developer", "reason": "Design approved, ready for implementation"}
+{"timestamp": "2026-01-15T10:45:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "developer"}
+{"timestamp": "2026-01-15T10:50:00.000000+00:00", "event": "debt_logged", "user": "user-1", "debt_id": "DEBT-001", "location": "/path/to/project/src/auth.py:15", "debt_type": "CC001", "severity": "medium"}
+{"timestamp": "2026-01-15T10:55:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-001", "phase": "PHASE_4", "outcome": "passed", "next_phase": "PHASE_5"}
+{"timestamp": "2026-01-15T11:00:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-001", "from_owner": "developer", "to_owner": "pr_reviewer", "reason": "Implementation complete, ready for review"}
+{"timestamp": "2026-01-15T11:05:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "pr_reviewer"}
+{"timestamp": "2026-01-15T11:10:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-001", "phase": "PHASE_5", "outcome": "passed", "next_phase": "PHASE_6"}
+{"timestamp": "2026-01-15T11:15:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-001", "from_owner": "pr_reviewer", "to_owner": "tester", "reason": "Review passed, ready for verification"}
+{"timestamp": "2026-01-15T11:20:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "tester"}
+{"timestamp": "2026-01-15T11:25:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-001", "phase": "PHASE_6", "outcome": "passed", "next_phase": "PHASE_7"}
+{"timestamp": "2026-01-15T11:30:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-001", "from_owner": "tester", "to_owner": "product_manager", "reason": "Verification complete, ready for final approval"}
+{"timestamp": "2026-01-15T11:35:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "product_manager"}
+{"timestamp": "2026-01-15T11:40:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-001", "phase": "PHASE_7", "outcome": "passed", "next_phase": "COMPLETE"}
+\end{lstlisting}
+
+\subsubsection{Story STORY-002: Validation Gate Retry Example}
+
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{"timestamp": "2026-01-15T12:00:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "product_manager"}
+{"timestamp": "2026-01-15T12:05:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-002", "from_owner": "product_manager", "to_owner": "qa_lead", "reason": "AC validation required"}
+{"timestamp": "2026-01-15T12:10:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "qa_lead"}
+{"timestamp": "2026-01-15T12:15:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-002", "from_owner": "qa_lead", "to_owner": "product_manager", "reason": "AC ambiguous: 'fast response' lacks metrics"}
+{"timestamp": "2026-01-15T12:20:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-002", "from_owner": "product_manager", "to_owner": "qa_lead", "reason": "AC refined: response time < 200ms"}
+{"timestamp": "2026-01-15T12:25:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-002", "phase": "PHASE_2", "outcome": "passed", "next_phase": "PHASE_3"}
+{"timestamp": "2026-01-15T12:30:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-002", "from_owner": "qa_lead", "to_owner": "architect", "reason": "AC validated, proceeding to design"}
+{"timestamp": "2026-01-15T12:35:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "architect"}
+{"timestamp": "2026-01-15T12:40:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-002", "phase": "PHASE_3", "outcome": "passed", "next_phase": "PHASE_4"}
+{"timestamp": "2026-01-15T12:45:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-002", "from_owner": "architect", "to_owner": "developer", "reason": "Design approved, ready for implementation"}
+{"timestamp": "2026-01-15T12:50:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "developer"}
+{"timestamp": "2026-01-15T12:55:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-002", "phase": "PHASE_4", "outcome": "passed", "next_phase": "PHASE_5"}
+{"timestamp": "2026-01-15T13:00:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-002", "from_owner": "developer", "to_owner": "pr_reviewer", "reason": "Implementation complete, ready for review"}
+{"timestamp": "2026-01-15T13:05:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "pr_reviewer"}
+{"timestamp": "2026-01-15T13:10:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-002", "phase": "PHASE_5", "outcome": "passed", "next_phase": "PHASE_6"}
+{"timestamp": "2026-01-15T13:15:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-002", "from_owner": "pr_reviewer", "to_owner": "tester", "reason": "Review passed, ready for verification"}
+{"timestamp": "2026-01-15T13:20:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "tester"}
+{"timestamp": "2026-01-15T13:25:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-002", "phase": "PHASE_6", "outcome": "passed", "next_phase": "PHASE_7"}
+{"timestamp": "2026-01-15T13:30:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-002", "from_owner": "tester", "to_owner": "product_manager", "reason": "Verification complete, ready for final approval"}
+{"timestamp": "2026-01-15T13:35:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "product_manager"}
+{"timestamp": "2026-01-15T13:40:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-002", "phase": "PHASE_7", "outcome": "passed", "next_phase": "COMPLETE"}
+\end{lstlisting}
+
+\subsubsection{Story STORY-003: Escalation Example}
+
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{"timestamp": "2026-01-15T13:00:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "product_manager"}
+{"timestamp": "2026-01-15T13:05:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-003", "phase": "PHASE_0", "outcome": "passed", "next_phase": "PHASE_1"}
+{"timestamp": "2026-01-15T13:10:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-003", "from_owner": "product_manager", "to_owner": "qa_lead", "reason": "AC validation required"}
+{"timestamp": "2026-01-15T13:15:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "qa_lead"}
+{"timestamp": "2026-01-15T13:20:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-003", "phase": "PHASE_2", "outcome": "passed", "next_phase": "PHASE_3"}
+{"timestamp": "2026-01-15T13:25:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-003", "from_owner": "qa_lead", "to_owner": "architect", "reason": "AC validated, proceeding to design"}
+{"timestamp": "2026-01-15T13:30:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "architect"}
+{"timestamp": "2026-01-15T13:35:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-003", "phase": "PHASE_3", "outcome": "passed", "next_phase": "PHASE_4"}
+{"timestamp": "2026-01-15T13:40:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-003", "from_owner": "architect", "to_owner": "developer", "reason": "Design approved, ready for implementation"}
+{"timestamp": "2026-01-15T13:45:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "developer"}
+{"timestamp": "2026-01-15T13:50:00.000000+00:00", "event": "escalation", "user": "user-1", "level": "L1", "from_agent": "developer", "to_agents": ["architect"], "reason": "Architecture decision required for database schema", "story_id": "STORY-003"}
+{"timestamp": "2026-01-15T13:55:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "architect"}
+{"timestamp": "2026-01-15T14:00:00.000000+00:00", "event": "escalation_resolved", "user": "user-1", "level": "L1", "from_agent": "architect", "reason": "Schema design provided", "story_id": "STORY-003"}
+{"timestamp": "2026-01-15T14:05:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-003", "phase": "PHASE_4", "outcome": "passed", "next_phase": "PHASE_5"}
+{"timestamp": "2026-01-15T14:10:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-003", "from_owner": "developer", "to_owner": "pr_reviewer", "reason": "Implementation complete, ready for review"}
+{"timestamp": "2026-01-15T14:15:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "pr_reviewer"}
+{"timestamp": "2026-01-15T14:20:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-003", "phase": "PHASE_5", "outcome": "passed", "next_phase": "PHASE_6"}
+{"timestamp": "2026-01-15T14:25:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-003", "from_owner": "pr_reviewer", "to_owner": "tester", "reason": "Review passed, ready for verification"}
+{"timestamp": "2026-01-15T14:30:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "tester"}
+{"timestamp": "2026-01-15T14:35:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-003", "phase": "PHASE_6", "outcome": "passed", "next_phase": "PHASE_7"}
+{"timestamp": "2026-01-15T14:40:00.000000+00:00", "event": "ownership_transfer", "user": "user-1", "story_id": "STORY-003", "from_owner": "tester", "to_owner": "product_manager", "reason": "Verification complete, ready for final approval"}
+{"timestamp": "2026-01-15T14:45:00.000000+00:00", "event": "agent_activation", "user": "user-1", "agent": "product_manager"}
+{"timestamp": "2026-01-15T14:50:00.000000+00:00", "event": "phase_complete", "user": "user-1", "story_id": "STORY-003", "phase": "PHASE_7", "outcome": "passed", "next_phase": "COMPLETE"}
+\end{lstlisting}
+
+\subsection{Context Graph Examples}
+
+\subsubsection{Example 1: Dependency Chain}
+
+This example demonstrates a dependency chain from requirement to implementation to tests:
+
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{
+  "nodes": [
+    {
+      "id": "story-001",
+      "node_type": "story",
+      "content": "User Authentication Feature",
+      "timestamp": "2026-01-15T10:00:00.000000+00:00",
+      "story_id": "STORY-001",
+      "metadata": {}
+    },
+    {
+      "id": "decision-001",
+      "node_type": "decision",
+      "content": "Use JWT tokens for authentication",
+      "timestamp": "2026-01-15T10:30:00.000000+00:00",
+      "story_id": "STORY-001",
+      "metadata": {"agent": "architect"}
+    },
+    {
+      "id": "file-auth-service",
+      "node_type": "file",
+      "content": "/path/to/project/src/auth_service.py",
+      "timestamp": "2026-01-15T10:40:00.000000+00:00",
+      "story_id": "STORY-001",
+      "metadata": {}
+    },
+    {
+      "id": "file-auth-tests",
+      "node_type": "file",
+      "content": "/path/to/project/tests/test_auth_service.py",
+      "timestamp": "2026-01-15T11:20:00.000000+00:00",
+      "story_id": "STORY-001",
+      "metadata": {}
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "decision-001",
+      "to_id": "file-auth-service",
+      "edge_type": "affects",
+      "timestamp": "2026-01-15T10:40:00.000000+00:00",
+      "metadata": {}
+    },
+    {
+      "from_id": "file-auth-service",
+      "to_id": "file-auth-tests",
+      "edge_type": "depends_on",
+      "timestamp": "2026-01-15T11:20:00.000000+00:00",
+      "metadata": {}
+    },
+    {
+      "from_id": "story-001",
+      "to_id": "decision-001",
+      "edge_type": "led_to",
+      "timestamp": "2026-01-15T10:30:00.000000+00:00",
+      "metadata": {}
+    }
+  ]
+}
+\end{lstlisting}
+
+\subsubsection{Example 2: Pattern Discovery}
+
+This example demonstrates pattern learning and reuse:
+
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily, breaklines=true, postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space}, columns=flexible]
+{
+  "nodes": [
+    {
+      "id": "pattern-retry-logic",
+      "node_type": "pattern",
+      "content": "Exponential backoff retry pattern",
+      "timestamp": "2026-01-15T14:00:00.000000+00:00",
+      "story_id": "STORY-005",
+      "metadata": {"language": "python", "domain": "networking"}
+    },
+    {
+      "id": "file-api-client",
+      "node_type": "file",
+      "content": "/path/to/project/src/api_client.py",
+      "timestamp": "2026-01-15T14:10:00.000000+00:00",
+      "story_id": "STORY-006",
+      "metadata": {}
+    },
+    {
+      "id": "agent-session-dev-001",
+      "node_type": "agent_session",
+      "content": "Developer session: STORY-006",
+      "timestamp": "2026-01-15T14:10:00.000000+00:00",
+      "story_id": "STORY-006",
+      "metadata": {"agent": "developer"}
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "agent-session-dev-001",
+      "to_id": "pattern-retry-logic",
+      "edge_type": "discovered_by",
+      "timestamp": "2026-01-15T14:10:00.000000+00:00",
+      "metadata": {}
+    },
+    {
+      "from_id": "pattern-retry-logic",
+      "to_id": "file-api-client",
+      "edge_type": "applies_to",
+      "timestamp": "2026-01-15T14:15:00.000000+00:00",
+      "metadata": {}
+    }
+  ]
+}
+\end{lstlisting}
+
+\subsection{Usage Notes}
+
+These sanitized artifacts can be used to:
+\begin{itemize}
+    \item Validate JSON schema compliance for handoff log parsers
+    \item Test context graph construction algorithms
+    \item Verify state machine transition logic
+    \item Benchmark replication implementations against expected event sequences
+\end{itemize}
+
+All timestamps are relative and can be adjusted for testing. File paths use generic placeholders that should be replaced with actual project paths in replication implementations.

@@ -1,0 +1,30 @@
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[node distance=3.5cm, auto, thick]
+        % Nodes
+        \node (start) [draw, circle, fill=gray!20] {Start};
+        \node (pm) [draw, rectangle, rounded corners, right of=start, xshift=0.5cm, fill=blue!10] {Product Manager};
+        \node (qa) [draw, rectangle, rounded corners, right of=pm, xshift=1cm, fill=blue!10] {QA Lead};
+        
+        \node (arch) [draw, rectangle, rounded corners, below of=qa, node distance=2cm, fill=green!10] {Architect};
+        \node (dev) [draw, rectangle, rounded corners, left of=arch, node distance=4.5cm, fill=orange!10] {Developer};
+        \node (verify) [draw, rectangle, rounded corners, below of=dev, node distance=2.5cm, fill=red!10] {Tester};
+        \node (sec) [draw, rectangle, rounded corners, right of=verify, node distance=4.5cm, fill=purple!10] {Security Owner};
+
+        % Edges
+        \draw[->] (start) -- (pm);
+        \draw[->] (pm) -- node[above] {AC Defined} (qa);
+        \draw[->] (qa) -- node [swap] {Validated} (arch);
+        \draw[->] (arch) -- node [above] {Spec Ready} (dev);
+        
+        % Vertical Loop (Functional)
+        \draw[->] (dev) -- node [left] {PR Open} (verify);
+        \draw[->, dashed, bend right=45] (verify) -- node [right] {Bug Found} (dev);
+
+        % Security Loop (Parallel)
+        \draw[->] (dev) to[bend left=30] node [above, sloped] {Audit} (sec);
+        \draw[->, dashed] (sec) to[bend left=30] node [below, sloped] {Vuln Found} (dev);
+    \end{tikzpicture}
+    \caption{Agent State Machine Formalism. Note the parallel execution of Testing and Security Audits ("Parallel Agents") which masks latency.}
+    \label{fig:agent_state_machine}
+\end{figure}

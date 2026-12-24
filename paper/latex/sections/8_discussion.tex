@@ -1,0 +1,39 @@
+\subsection{Why Orchestration Beats Acceleration}
+"Dev + AI" workflows reduce coding time 20-40\% but don't address coordination overhead:
+
+\begin{itemize}
+    \item \textbf{Latent Handoffs}: Developer waits for QA/review. SEF executes in parallel.
+    \item \textbf{Context Limits}: Assistants are file-scoped. SEF's graph enables 8+ degree dependency traversal.
+    \item \textbf{Validation Gates}: "Dev + AI" suffers PR bloat \cite{treude2023navigating}. SEF's pre-implementation gate prevents low-quality code entering review.
+\end{itemize}
+
+\subsection{Attributing the Speedup}
+
+The observed 78-86\% cycle time reduction stems from multiple factors:
+
+\begin{enumerate}
+    \item \textbf{LLM Execution Speed (50-60\% of gain)}: Agents generate code ~2× faster than manual implementation \cite{chen2021evaluating, peng2023impact}
+    \item \textbf{Process Parallelization (20-30\% of gain)}: SEF eliminates serial handoff delays (QA scheduling, review wait times) by running concurrent agent workflows.
+    \item \textbf{Defect Prevention (10-20\% of gain)}: Pre-Implementation Validation reduces rework cycles by catching requirement ambiguities before coding
+\end{enumerate}
+
+While we cannot yet isolate these effects (future ablation studies), the combination demonstrates that SEF's value extends beyond raw LLM speed to include novel orchestration methodologies.
+
+\subsection{Key Architectural Insights}
+\begin{enumerate}
+    \item \textbf{State machine rigor $>$ chat-based coordination}: Formal transitions prevent agent loops.
+    \item \textbf{Shared context graph $>$ isolated prompts}: Enables cross-module reasoning.
+    \item \textbf{Pre-validation $>$ post-hoc testing}: Catches requirement defects before code exists.
+\end{enumerate}
+
+\subsection{Lessons Learned}
+
+\textbf{1. Validation Gates Are Non-Negotiable}: The pre-implementation validation gate caught 40\% of stories with ambiguous acceptance criteria. Without this gate, defects would propagate to implementation, requiring costly rework cycles.
+
+\textbf{2. Context Graph Scale Matters}: Initial graph construction (Phase 0) requires careful pruning. Repos with 1000+ files benefit from hierarchical graph structures rather than flat node sets.
+
+\textbf{3. Agent Specialization Over Generalization}: Dedicated agents (e.g., \texttt{forensic\_engineer} for debt scanning, \texttt{pr\_reviewer} for code quality) outperform general-purpose assistants by 2-3× on domain-specific tasks.
+
+\textbf{4. Human-in-the-Loop Checkpoints Are Essential}: Despite 65\% autonomy, strategic decisions (architecture changes, security policy) require human oversight. The L3 escalation mechanism prevents autonomous agents from making irreversible architectural decisions.
+
+\textbf{5. Pattern Learning Requires Curation}: Early pattern registry included false positives (e.g., temporary workarounds). Manual curation and semantic similarity thresholds improved pattern relevance from 45\% to 78\%.

@@ -1,0 +1,34 @@
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        node distance=2cm,
+        agent/.style={rectangle, draw=black!60, fill=blue!5, thick, minimum size=1cm},
+        context/.style={circle, draw=black!80, fill=yellow!10, thick, minimum size=2.5cm, align=center},
+        flow/.style={->, >=stealth, thick}
+    ]
+
+    % Central Context Graph
+    \node[context] (graph) {Shared\\Context\\Graph};
+
+    % Agents
+    \node[agent] (pm) [above=of graph] {Product Manager};
+    \node[agent] (arch) [right=of graph] {Architect};
+    \node[agent] (qa) [left=of graph] {QA Lead};
+    \node[agent] (dev) [below=of graph] {Developer};
+
+    % Interaction Arrows (Read/Write)
+    \draw[flow] (pm) -- node[right, font=\footnotesize] {Requirements} (graph);
+    \draw[flow] (graph) -- node[above, font=\footnotesize] {Specs} (qa);
+    \draw[flow] (qa) -- node[below, font=\footnotesize] {AC Validation} (graph);
+    \draw[flow] (graph) -- node[above, font=\footnotesize] {Design} (arch);
+    \draw[flow] (dev) -- node[right, font=\footnotesize] {Code} (graph);
+
+    % Sync Frame
+    \draw[dashed, red!50, thick] (-4,-3) rectangle (4,3);
+    \node[red!70] at (3, -2.8) {Sync Protocol};
+
+    \end{tikzpicture}
+    \caption{\textbf{SEF Architecture:} Specialized agents operate in parallel on a shared Context Graph. Unlike sequential handoffs, agents continuously read/write constraint nodes (Requirements, Tests, Code) backed by an event-driven synchronization protocol.}
+    \label{fig:sef_arch}
+\end{figure}

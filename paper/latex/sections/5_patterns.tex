@@ -1,0 +1,16 @@
+\subsection{Pattern Capture}
+On story completion, analyze git diff to extract:
+\begin{itemize}
+    \item Code snippets (actual changes)
+    \item Context (file types, directories, language)
+    \item Metadata (tags, domain, tech stack)
+\end{itemize}
+
+\subsection{Semantic Retrieval}
+Patterns stored in vector registry. Developer agent queries via semantic embedding of current requirements to:
+
+\begin{enumerate}
+    \item \textbf{Discover Precedents}: "How did we implement retry logic previously?" (semantic clone detection \cite{kamiya2002ccfinder})
+    \item \textbf{Avoid Anti-Patterns}: Configurable static analysis (AST/Regex) scans for violations (class\_to\_function\_ratio $> 0.5$, generic\_naming) defined in \texttt{ai\_patterns.yaml}
+    \item \textbf{Accelerate Implementation}: Proven templates reduce cognitive load and error likelihood
+\end{enumerate}

@@ -1,0 +1,52 @@
+SEF operates as a meta-controller atop existing development environments (IDE, VCS). Three core layers:
+
+\textbf{Agent Layer}: 13 specialized agents (Product Manager, Architect, Developer, QA Lead, Security Owner, Forensic Engineer) with distinct roles and MCP-defined toolsets.
+
+\textbf{Coordination Layer}: Deterministic state machine governing phase transitions (Discovery $\rightarrow$ Requirements $\rightarrow$ Validation Gate $\rightarrow$ Parallel Execution $\rightarrow$ Verification).
+
+\textbf{Knowledge Layer}: Context Graph (NetworkX DAG) + Vector Store for semantic pattern retrieval.
+
+\input{figures/arch_diagram}
+
+\subsection{Context Graph Schema}
+The graph $G = (V, E)$ captures project knowledge:
+
+\textbf{Nodes ($V$)}:
+\begin{itemize}
+    \item \texttt{file}: Source code artifact
+    \item \texttt{decision}: Documented design choice
+    \item \texttt{pattern}: Reusable implementation template
+    \item \texttt{issue}: Tracked technical debt or bug
+    \item \texttt{agent\_session}: Agent activity instance
+    \item \texttt{story}: User story or requirement unit
+\end{itemize}
+
+\textbf{Edges ($E$)}:
+\begin{itemize}
+    \item \texttt{depends\_on}: Story $\rightarrow$ Story (automatic, from \texttt{REQ.md} dependency declarations)
+    \item \texttt{led\_to}: Decision A $\rightarrow$ Decision B (causal chain)
+    \item \texttt{affects}: Decision $\rightarrow$ File (impact tracking)
+    \item \texttt{discovered\_by}: Agent $\rightarrow$ Pattern (pattern learning)
+    \item \texttt{applies\_to}: Pattern $\rightarrow$ File (pattern usage)
+    \item \texttt{supersedes}: Decision/Pattern $\rightarrow$ Decision/Pattern (replacement)
+\end{itemize}
+
+\textbf{Dependency Detection Methods}:
+\begin{itemize}
+    \item \textbf{Story Dependencies}: Automatic parsing from \texttt{REQ.md} files using regex patterns (\texttt{dependency\_graph.py})
+    \item \textbf{Code Quality Analysis}: \texttt{dead\_code\_scanner.py} uses AST parsing for Python (Python \texttt{ast} module) and regex-based pattern matching for JavaScript/TypeScript (ES6 imports, \texttt{require()} calls) and Java. This tool detects imports for orphan file detection (identifying files never imported), not for dependency graph construction.
+\end{itemize}
+
+\textbf{Graph Evolution}: Initial forensic scan: $|V| = 47, |E| = 0$ (disconnected file catalog). Post-execution (57 stories): The semantic dependency graph scales with project complexity, ranging from \textbf{2 to 790 nodes} across the evaluated repositories (excluding raw file nodes). Average node degree varies by project maturity. System added semantic edges primarily for \texttt{led\_to} (decision chains), \texttt{affects} (decision-to-file impact), and \texttt{depends\_on} (story dependencies from \texttt{REQ.md} files).
+
+\textbf{In plain terms}: When SEF first scanned a codebase, it created a catalog of files with no connections. After completing 57 development stories, the semantic graph grew significantly in active repositories (up to 790 nodes), tracking decisions, patterns, and stories. The graph ensures all related parts are identified and updated together by maintaining a "knowledge layer" above the raw code files.
+
+\textbf{Traceability Example}: Implementing "Session Timeout Handling," the developer agent used \texttt{get\_related\_context} to traverse \texttt{affects} edges from decision nodes to file nodes: Auth Service $\rightarrow$ Token Manager $\rightarrow$ API Middleware $\rightarrow$ [3 Frontend Components] $\rightarrow$ [2 Test Suites]. This 8-node impact analysis prevented a cross-stack regression manual review would likely miss.
+
+\textbf{In plain terms}: When implementing a session timeout feature, the agent queried the graph to find all files affected by related decisions, discovering 8 different components across the system (authentication service, token management, API layer, 3 frontend screens, and 2 test files). Without the graph, a human developer might miss updating one of these components, causing a bug. The graph ensures all related parts are identified and updated together.
+
+\subsubsection{Security \& Compliance Mechanisms}
+The Security Owner agent enforces credential management and automated security gates integrated with the orchestration state machine. \textbf{Credential Management}: The \texttt{run\_security\_audit} tool scans for hardcoded secrets using regex patterns (API keys, tokens, AWS credentials, GitHub tokens) and flags violations. Credentials must use environment variables or Azure Key Vault reference patterns (\texttt{@Microsoft.KeyVault(SecretUri=...)} format), blocking PR merge if hardcoded secrets are detected. \textbf{Security Blocking}: Security violations detected during Phase 3 (Parallel Execution) or Phase 5 (Verification) create blocking \texttt{issue} nodes in the Context Graph with \texttt{severity: CRITICAL} edges to implementation files, preventing state transition to Phase 4 (Synthesis) or PR merge until violations are resolved. The state machine's transition function $\delta$ enforces this blocking: if \texttt{security\_audit.passed = False}, then $\delta(Phase3, \text{security\_audit}) \rightarrow Phase3$ (self-loop) until violations are fixed. \textbf{Automated Gates}: Beyond the Security Owner role, SEF integrates automated compliance checks through: (1) \textbf{Dependency Audit}: License compatibility scanning blocks incompatible licenses, (2) \textbf{Network Import Scan}: Flags external network calls (httpx, requests, Azure SDKs) requiring review, and (3) \textbf{File Operation Audit}: Validates file operations are local-only (no arbitrary file system access). These checks run automatically during Phase 5 (Verification) and block PR merge if CRITICAL violations are detected, ensuring security gates are enforced without manual intervention.
+
+\subsection{Concurrency Model}
+SEF employs a \textbf{single-writer consistency model} for Context Graph operations. While agents execute in parallel during Phase 3 (Parallel Execution), graph writes are serialized by the MCP orchestration layer's event loop. The Context Graph utilizes a Singleton in-memory state within a dedicated MCP server process (see Figure~\ref{fig:sef_arch}). Despite logical parallelism---agents work concurrently on different tasks---all write operations are physically serialized through the event-driven synchronization protocol, ensuring NetworkX operations occur sequentially and preventing race conditions. This design choice trades explicit locking/versioning mechanisms for simplicity: the single-process MCP server architecture guarantees consistency within a session without requiring distributed concurrency control.

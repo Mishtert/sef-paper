@@ -1,0 +1,72 @@
+\subsection{The State Machine}
+$M = (S, T, \delta)$ operates on phases:
+
+\begin{enumerate}
+    \item \textbf{Phase 0: Discovery} - Agents scan codebase, build initial Context Graph
+    \item \textbf{Phase 1: Requirements} - Product Manager + Architect negotiate Acceptance Criteria (AC)
+    \item \textbf{Phase 2: Validation Gate} - \textbf{CRITICAL STEP}: QA Lead audits AC. If ambiguous or not machine-testable, $\delta(Phase2) \rightarrow Phase1$. Phase 3 is unreachable until gate passes.
+    \item \textbf{Phase 3: Parallel Execution}
+    \begin{itemize}
+        \item Thread A: Developer writes implementation
+        \item Thread B: Test Designer creates conceptual test cases
+        \item Thread C: Security Owner audits implementation plan
+    \end{itemize}
+    \textbf{Security Blocking}: If Security Owner detects CRITICAL violations (hardcoded secrets, incompatible licenses, dangerous file operations), the state machine blocks transition: $\delta(Phase3, \text{security\_audit}) \rightarrow Phase3$ (self-loop) until violations are resolved. Only when \texttt{security\_audit.passed = True} does $\delta(Phase3) \rightarrow Phase4$ proceed.
+    \item \textbf{Phase 4: Synthesis} - Merge parallel outputs
+    \item \textbf{Phase 5: Verification} - Execute tests against implementation. Security Owner performs static analysis (SAST) on implementation; CRITICAL violations block PR merge.
+\end{enumerate}
+
+\input{figures/state_machine}
+
+\subsection{Pre-Implementation Validation Gate}
+Transition $\delta(Phase2, approve) \rightarrow Phase3$ valid iff:
+
+\begin{equation}
+\forall ac \in AC, \text{is\_ambiguous}(ac) = \text{False} \land \text{has\_test\_strategy}(ac) = \text{True}
+\end{equation}
+
+This prevents the "Feature Factory" anti-pattern where agents generate code that looks correct but fails edge cases.
+
+\begin{algorithm}[h]
+\caption{Pre-Implementation Validation Gate}
+\begin{algorithmic}[1]
+\REQUIRE acceptance\_criteria $AC$, qa\_agent $Q$, pm\_agent $PM$
+\ENSURE validated $AC'$ or L3 escalation
+\STATE $MAX\_RETRY \gets 3$ \COMMENT{Default retry limit}
+\STATE $attempts \gets 0$
+\WHILE{$attempts < MAX\_RETRY$}
+    \STATE $result \gets Q.\text{validate}(AC)$
+    \IF{$result.pass = \text{true}$}
+        \RETURN $AC$ \COMMENT{Transition to Phase 3}
+    \ENDIF
+    \STATE $AC \gets PM.\text{refine}(AC, result.issues)$
+    \STATE $attempts \gets attempts + 1$
+\ENDWHILE
+\STATE \textbf{escalate}(L3, ``Validation gate exceeded retry limit'')
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Validation Gate Prompt Structure (Generalized)}
+
+The QA validation agent follows a structured assessment template:
+
+\begin{verbatim}
+ROLE: QA Validation Agent
+TASK: Assess testability of acceptance criteria
+
+REJECTION CRITERIA:
+- Subjective terms without metrics ("fast", "intuitive")
+- Missing error handling or edge case specifications
+- No observable/verifiable outcome defined
+
+INPUT: {acceptance_criteria_json}
+OUTPUT: { "pass": boolean, "issues": string[], "suggestions": string[] }
+\end{verbatim}
+
+This template illustrates the \textit{structural approach}; production configurations include domain-specific heuristics and organizational coding standards.
+
+\textbf{Time Formalization}:
+\begin{itemize}
+    \item Traditional: $T_{total} = T_{dev} + T_{qa} + T_{fix} + T_{review} + T_{deploy}$
+    \item SEF: $T_{total} = \max(T_{dev}, T_{qa}, T_{test}) + T_{coordination}$
+\end{itemize}

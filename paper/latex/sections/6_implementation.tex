@@ -1,0 +1,59 @@
+\subsection{Tech Stack}
+\begin{itemize}
+    \item \textbf{Python 3.12+}: Core orchestration logic
+    \item \textbf{Model Context Protocol (MCP)}: Agent-to-tool communication standard
+    \item \textbf{NetworkX}: In-memory Context Graph, serialized to JSON/GEXF
+    \item \textbf{Vector Store}: Local semantic search (no heavy infrastructure)
+    \item \textbf{LLM Providers}: Claude 4.5 Sonnet (80\%), Claude 3 Opus (20\%)
+\end{itemize}
+
+\subsection{LLM Configuration and Failure Handling}
+
+\textbf{Temperature/Decoding Parameters}: Modern LLM deployments (Claude 4.5 Sonnet) use extended thinking mode with configurable \texttt{budget\_tokens} rather than temperature parameters. For legacy systems or specific coding assistants exposing temperature controls, we recommend 0.0-0.3 for stability. Most modern coding assistants (Cursor, Claude Desktop) using Claude 4.5 Sonnet do not expose temperature parameters, as thinking mode provides deterministic reasoning without requiring temperature tuning.
+
+\textbf{Model Selection Recommendations}: Based on operational observations, we recommend:
+\begin{itemize}
+    \item \textbf{RCA and Strategy tasks} (forensic\_engineer, strategist): Larger models (Claude 3 Opus) for complex reasoning, faster root cause identification, and higher-quality solution recommendations
+    \item \textbf{Implementation tasks} (developer, tester): Mid-tier models (Claude 4.5 Sonnet) sufficient for code generation and test design
+\end{itemize}
+
+\textbf{MAX\_RETRY Configuration}: Validation gate retry limit defaults to 3 attempts before L3 escalation. Analysis of operational logs (78,773 events) shows no validation gate retry limit exceeded (0 L3 escalations for validation failures), indicating the default limit was sufficient for all observed cases.
+
+\textbf{Sensitivity Analysis}: Traditional sensitivity analysis (systematic variation of temperature, model selection, prompt changes) is not feasible with coding assistants, as they do not expose fine-grained control over these parameters. Our recommendations are based on operational observations rather than controlled experiments. Future work could conduct sensitivity analysis using direct API access to quantify robustness to hyperparameter changes.
+
+\subsection{MCP Interoperability}
+"Bring Your Own Agent" (BYOA): Wrap existing assistants as MCP nodes. Orchestrate heterogeneous teams (GPT-4 for architecture, specialized models for implementation) without state machine code changes.
+
+\subsection{Tooling}
+40+ specialized tools:
+\begin{itemize}
+    \item \textbf{Playwright}: E2E testing, browser automation
+    \item \textbf{AST Parsers}: Python complexity scanning and import detection (Python \texttt{ast} module)
+    \item \textbf{Regex-based Import Detection}: JavaScript/TypeScript (ES6 imports, \texttt{require()} calls), Java (import statements)
+    \item \textbf{Complexity Analysis}: Python (AST-based cyclomatic complexity via \texttt{complexity.py}), JavaScript/TypeScript (regex-based via \texttt{complexity.py})
+    \item \textbf{Dead Code Detection}: \texttt{dead\_code\_scanner.py} uses AST for Python, regex for JS/TS/Java
+    \item \textbf{Git CLI wrappers}: Branch/commit/PR manipulation
+\end{itemize}
+
+\textbf{Dependency Detection Tools}:
+\begin{itemize}
+    \item \textbf{Python}: AST-based import parsing (\texttt{dead\_code\_scanner.py}, \texttt{UnusedImportDetector} class using \texttt{ast.NodeVisitor})
+    \item \textbf{JavaScript/TypeScript}: Regex patterns for ES6 imports (\texttt{import ... from}), CommonJS (\texttt{require()}), and dynamic imports
+    \item \textbf{Java}: Regex-based import statement detection
+    \item \textbf{Story Dependencies}: Regex parsing of \texttt{REQ.md} markdown tables (\texttt{dependency\_graph.py})
+\end{itemize}
+
+\textbf{Context Graph Write Semantics}: Graph writes occur sequentially during phase transitions. While agents execute in parallel during Phase 3 (Parallel Execution), all Context Graph write operations (\texttt{add\_graph\_node}, \texttt{add\_edge}) are serialized by the MCP orchestration layer's event loop, ensuring sequential execution and preventing concurrent write conflicts.
+
+\subsection{Replication Guidance}
+
+SEF is implemented as proprietary software. We provide sufficient methodological detail for \textbf{principled replication}:
+
+\begin{itemize}
+    \item \textbf{State Machine}: Formal definition in Section 4.1 (Figure 2) with transition function $\delta(S, event)$
+    \item \textbf{Context Graph Schema}: Node/edge taxonomy in Section 3.1 (compatible with any graph database)
+    \item \textbf{MCP Interface}: Agents communicate via the open Model Context Protocol standard \cite{anthropic_mcp}
+    \item \textbf{Validation Gate Logic}: Pseudocode in Algorithm 1 (Section 4.2)
+\end{itemize}
+
+The core innovation (parallel orchestration via blocking gates) is protocol-level, not implementation-specific. A skilled engineer can reproduce the methodology using any LLM backend and graph store.

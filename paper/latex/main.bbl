@@ -1,0 +1,151 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen et~al.(2021)Chen, Tworek, Jun, Yuan, Pinto, Kaplan, Edwards,
+  Burda, Joseph, Brockman, et~al.]{chen2021evaluating}
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de~Oliveira
+  Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg
+  Brockman, et~al.
+\newblock Evaluating large language models trained on code.
+\newblock \emph{arXiv preprint arXiv:2107.03374}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2107.03374}.
+
+\bibitem[Peng et~al.(2023)Peng, Kalliamvakou, Cihon, and
+  Demirer]{peng2023impact}
+Sida Peng, Eirini Kalliamvakou, Peter Cihon, and Mert Demirer.
+\newblock The impact of ai on developer productivity: Evidence from github
+  copilot.
+\newblock \emph{arXiv preprint arXiv:2302.06590}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.06590}.
+
+\bibitem[Treude(2023)]{treude2023navigating}
+Christoph Treude.
+\newblock Navigating the landscape of generative ai in software engineering.
+\newblock In \emph{Proceedings of the 31st ACM Joint Meeting on European
+  Software Engineering Conference and Symposium on the Foundations of Software
+  Engineering}, pages 1--9, 2023.
+\newblock URL \url{https://dl.acm.org/doi/10.1145/3611643.3616258}.
+
+\bibitem[Hong et~al.(2023)Hong, Zheng, Chen, Cheng, Zhang, Wang, Yau, Lin,
+  Zhou, Ban, et~al.]{hong2023metagpt}
+Sirui Hong, Xiawu Zheng, Jonathan Chen, Yuheng Cheng, Ceyao Zhang, Ziyang Wang,
+  Steven~K Yau, Zijuan Lin, Liyang Zhou, Ran Ban, et~al.
+\newblock Metagpt: Meta-programming for a multi-agent collaborative framework.
+\newblock \emph{arXiv preprint arXiv:2308.00352}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2308.00352}.
+
+\bibitem[Qian et~al.(2023)Qian, Cong, Yang, Liu, Dang, Li, Xu, Li, Liu, and
+  Sun]{qian2023chatdev}
+Chen Qian, Xin Cong, Wei Yang, Weize Liu, Yungeng Dang, Juyuan Li, Jiacheng Xu,
+  Dahua Li, Zhiyuan Liu, and Maosong Sun.
+\newblock Chatdev: Communicative agents for software development.
+\newblock \emph{arXiv preprint arXiv:2307.07924}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2307.07924}.
+
+\bibitem[Wang et~al.(2024)Wang, Li, Song, Xu, Tang, Zhuge, Pan, Song, Li,
+  Singh, Tran, et~al.]{opendevin2024}
+Xingyao Wang, Boxuan Li, Yufan Song, Frank~F. Xu, Xiangru Tang, Mingchen Zhuge,
+  Jiayi Pan, Yueqi Song, Bowen Li, Jaskirat Singh, Hoang~H. Tran, et~al.
+\newblock Opendevin: An open platform for ai software developers as generalist
+  agents.
+\newblock \emph{arXiv preprint arXiv:2407.16741}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2407.16741}.
+
+\bibitem[Yang et~al.(2024)Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan, and
+  Press]{yang2024swe}
+John Yang, Carlos~E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao,
+  Karthik Narasimhan, and Ofir Press.
+\newblock Swe-agent: Agent-computer interfaces enable automated software
+  engineering.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~37, 2024.
+\newblock URL \url{https://arxiv.org/abs/2405.15793}.
+\newblock NeurIPS 2024.
+
+\bibitem[Tufano et~al.(2024)Tufano, Agarwal, Jang, Moghaddam, and
+  Sundaresan]{autodev2024}
+Michele Tufano, Anisha Agarwal, Jinu Jang, Roshanak~Zilouchian Moghaddam, and
+  Neel Sundaresan.
+\newblock Autodev: Automated ai-driven development.
+\newblock \emph{arXiv preprint arXiv:2403.08299}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.08299}.
+
+\bibitem[AI(2024{\natexlab{a}})]{devika2024}
+Stition AI.
+\newblock Devika: Autonomous ai software engineer.
+\newblock \url{https://github.com/stitionai/devika}, 2024{\natexlab{a}}.
+\newblock Open-source autonomous AI agent for software development.
+
+\bibitem[AI(2024{\natexlab{b}})]{langgraph2024}
+LangChain AI.
+\newblock Langgraph: Stateful graphs for building llm applications.
+\newblock \url{https://github.com/langchain-ai/langgraph}, 2024{\natexlab{b}}.
+\newblock Graph-based framework for building stateful, multi-agent LLM
+  applications.
+
+\bibitem[Wu et~al.(2023)Wu, Bansal, Zhang, Wu, Li, Zhu, Jiang, Zhang, Zhang,
+  Liu, Awadallah, White, Burger, and Wang]{wu2023autogen}
+Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu,
+  Li~Jiang, Xiaoyun Zhang, Shaokun Zhang, Jiale Liu, Ahmed~Hassan Awadallah,
+  Ryen~W. White, Doug Burger, and Chi Wang.
+\newblock Autogen: Enabling next-gen llm applications via multi-agent
+  conversation.
+\newblock \emph{arXiv preprint arXiv:2308.08155}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2308.08155}.
+
+\bibitem[Anthropic(2024)]{anthropic_mcp}
+Anthropic.
+\newblock Model context protocol.
+\newblock \url{https://modelcontextprotocol.io}, 2024.
+\newblock Open protocol for agent-to-tool communication.
+
+\bibitem[SonarSource(2024)]{sonarqube2024}
+SonarSource.
+\newblock Sonarqube: Code quality and security.
+\newblock \url{https://www.sonarsource.com/products/sonarqube}, 2024.
+\newblock Quality gate enforcement through CI/CD integration.
+
+\bibitem[CNCF(2024)]{opa2024}
+CNCF.
+\newblock Open policy agent: Policy engine for cloud-native environments.
+\newblock \url{https://www.openpolicyagent.org}, 2024.
+\newblock Declarative policy enforcement using Rego language.
+
+\bibitem[HashiCorp(2024)]{sentinel2024}
+HashiCorp.
+\newblock Sentinel: Policy-as-code framework.
+\newblock \url{https://developer.hashicorp.com/sentinel}, 2024.
+\newblock Policy enforcement for HashiCorp tools (Terraform, Vault, Consul).
+
+\bibitem[GitHub(2024)]{dependabot2024}
+GitHub.
+\newblock Dependabot: Automated dependency updates.
+\newblock \url{https://docs.github.com/en/code-security/dependabot}, 2024.
+\newblock Automated dependency vulnerability detection and updates.
+
+\bibitem[Snyk(2024)]{snyk2024}
+Snyk.
+\newblock Snyk: Developer security platform.
+\newblock \url{https://snyk.io}, 2024.
+\newblock Security vulnerability detection for dependencies, containers, and
+  infrastructure.
+
+\bibitem[Kamiya et~al.(2002)Kamiya, Kusumoto, and Inoue]{kamiya2002ccfinder}
+Toshihiro Kamiya, Shinji Kusumoto, and Katsuro Inoue.
+\newblock Ccfinder: A multilinguistic token-based code clone detection system
+  for large scale source code.
+\newblock In \emph{IEEE Transactions on Software Engineering}, volume~28, pages
+  654--670. IEEE, 2002.
+\newblock \doi{10.1109/TSE.2002.1019480}.
+
+\bibitem[DORA(2023)]{dora2023}
+DORA.
+\newblock 2023 state of devops report.
+\newblock \emph{Google Cloud}, 2023.
+\newblock URL \url{https://cloud.google.com/devops/state-of-devops}.
+
+\end{thebibliography}

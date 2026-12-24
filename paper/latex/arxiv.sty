@@ -1,0 +1,22 @@
+% Arxiv style file (minimal version)
+\ProvidesPackage{arxiv}
+\RequirePackage{geometry}
+\geometry{left=2.54cm,right=2.54cm,top=2.54cm,bottom=2.54cm}
+\RequirePackage{etoolbox}
+
+% Abstract formatting: improve spacing and readability
+% Ensure normal font size (11pt) and better paragraph spacing
+\patchcmd{\abstract}{\small}{\normalsize}{}{}
+\renewenvironment{abstract}{%
+  \normalsize
+  \begin{center}%
+    {\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+  \end{center}%
+  \quotation
+  \setlength{\parskip}{1em}%
+  \setlength{\parindent}{0pt}%
+}{%
+  \endquotation
+}
+
+\newcommand{\keywords}[1]{\textbf{\textit{Keywords---}} #1}

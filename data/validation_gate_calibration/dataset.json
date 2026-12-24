@@ -1,0 +1,142 @@
+[
+  {
+    "id": "AC-001",
+    "text": "The system shall respond within 200ms.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Load test with 100 concurrent users measuring p95 latency."
+  },
+  {
+    "id": "AC-002",
+    "text": "The UI should look good and be user friendly.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Manual review."
+  },
+  {
+    "id": "AC-003",
+    "text": "As a user, I want to upload a CSV file so I can import data.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Verify file picker accepts .csv, rejects .txt, and parses 1000 rows correctly."
+  },
+  {
+    "id": "AC-004",
+    "text": "The system must process data quickly.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": ""
+  },
+  {
+    "id": "AC-005",
+    "text": "User password must be at least 8 characters containing 1 special char.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Unit test regex ^(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{8,}$"
+  },
+  {
+    "id": "AC-006",
+    "text": "Improve performance.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Check logs."
+  },
+  {
+    "id": "AC-007",
+    "text": "API endpoint /v1/users returns 200 OK for valid auth.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Integration test: GET /v1/users with Bearer token."
+  },
+  {
+    "id": "AC-008",
+    "text": "The application should be robust.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Run for a while."
+  },
+  {
+    "id": "AC-009",
+    "text": "Clicking 'Save' persists the form data to the database.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "E2E test: Fill form, click Save, query DB for record."
+  },
+  {
+    "id": "AC-010",
+    "text": "Make it scalable.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Add more servers."
+  },
+  {
+    "id": "AC-011",
+    "text": "Support 'many' users.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Simulate users."
+  },
+  {
+    "id": "AC-012",
+    "text": "Login page must verify credentials against LDAP.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Mock LDAP server, send valid/invalid creds, assert responses."
+  },
+  {
+    "id": "AC-013",
+    "text": "The dashboard updates in real-time.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Watch screen."
+  },
+  {
+    "id": "AC-014",
+    "text": "The dashboard updates within 1 second of data change.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Measure time delta between WebSocket event and DOM update."
+  },
+  {
+    "id": "AC-015",
+    "text": "Search returns results relevant to the query.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Search for 'apple' and see if fruits show up."
+  },
+  {
+    "id": "AC-016",
+    "text": "Search returns exact string matches in the title field.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Seed DB with 'Apple Pie', search 'Apple', assert hit."
+  },
+  {
+    "id": "AC-017",
+    "text": "The system should handle errors gracefully.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Trigger error."
+  },
+  {
+    "id": "AC-018",
+    "text": "On 500 error, display 'Service Unavailable' modal.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Mock API 500, verify modal availability in DOM."
+  },
+  {
+    "id": "AC-019",
+    "text": "Ensure high code quality.",
+    "is_ambiguous": true,
+    "has_test_strategy": false,
+    "strategy_text": "Run linter."
+  },
+  {
+    "id": "AC-020",
+    "text": "Code coverage must exceed 80%.",
+    "is_ambiguous": false,
+    "has_test_strategy": true,
+    "strategy_text": "Run verify_coverage.sh and parse XML report."
+  }
+]

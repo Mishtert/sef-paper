@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[unicode=true,hidelinks,colorlinks=false,pagebackref=false,pdfusetitle=true]{hyperref}
+\hypersetup{
+    pdfborder={0 0 0},
+    pdfstartview={FitH},
+    pdflinkmargin=0pt,
+    pdfhighlight=/N
+}
+% Fix XeTeX hyperref annotation boundaries - aggressive margin reduction
+\RequirePackage{ifxetex}
+\ifxetex
+    \setlength{\XeTeXLinkMargin}{-10pt}
+\fi
+\usepackage{url}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\microtypesetup{protrusion=true,expansion=false}
+\usepackage{graphicx}
+\usepackage{doi}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usetikzlibrary{positioning}
+\usetikzlibrary{shapes}
+\usepackage{bm}
+\usepackage[numbers,sort&compress]{natbib}
+
+% Improve line breaking for long text (reduces overfull hbox warnings)
+\emergencystretch=3em
+
+\title{SEF: A Multi-Agent Orchestration Framework for Parallel SDLC Execution}
+
+\author{
+  Mishtert T. \\
+  \textit{Data Scientist, Solution Architect (AI)}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/0_abstract}
+\end{abstract}
+
+\keywords{Multi-Agent Systems \and Software Engineering \and Workflow Orchestration \and AI Agents \and Systems Architecture}
+
+\section{Introduction}
+\input{sections/1_introduction}
+
+\section{Related Work}
+\input{sections/2_related_work}
+
+\section{System Architecture}
+\input{sections/3_architecture}
+
+\section{Coordination Protocol}
+\input{sections/4_protocol}
+
+\section{Pattern Learning System}
+\input{sections/5_patterns}
+
+\section{Implementation}
+\input{sections/6_implementation}
+
+\section{Empirical Evaluation}
+\input{sections/7_evaluation}
+
+\section{Discussion}
+\input{sections/8_discussion}
+
+\section{Limitations \& Threats to Validity}
+\input{sections/9_limitations}
+
+\section{Conclusion}
+\input{sections/10_conclusion}
+
+\appendix
+\input{sections/appendix_reproducibility}
+\input{sections/appendix_sanitized_artifacts}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

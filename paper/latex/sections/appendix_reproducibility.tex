@@ -1,0 +1,21 @@
+\section*{Reproducibility Checklist}
+
+This checklist follows guidelines for reproducible research in systems engineering \cite{treude2023navigating}.
+
+\begin{itemize}
+    \item[$\checkmark$] \textbf{Algorithm Pseudocode}: Pre-Implementation Validation Gate algorithm provided (Algorithm 1, Section 4.2)
+    \item[$\checkmark$] \textbf{State Machine Definition}: Formal state machine $M = (S, T, \delta)$ defined with transition function (Section 4.1, Figure 2)
+    \item[$\checkmark$] \textbf{Graph Schema}: Context Graph node/edge taxonomy documented (Section 3.1), compatible with any graph database
+    \item[$\checkmark$] \textbf{Evaluation Metrics}: Cycle time, autonomy ($\alpha$), stability, and technical debt $H(R)$ formally defined (Section 7)
+    \item[$\checkmark$] \textbf{Dataset Statistics}: Complete dataset reported (N=78,773 events, 18 repositories) with categorization (Section 7.1)
+    \item[$\checkmark$] \textbf{Selection Criteria}: Case study selection criteria explicitly stated with exclusion rationale (Section 7.1)
+    \item[$\checkmark$] \textbf{Dogfooding Validation}: Framework built using itself (66,191 events) demonstrates self-hosting capability
+    \item[$\checkmark$] \textbf{Replication Guidance}: Sufficient methodological detail for principled replication (Section 6.3)
+    \item[$\checkmark$] \textbf{Protocol Standard}: MCP interface specification publicly available \cite{anthropic_mcp}
+    \item[$\checkmark$] \textbf{Sanitized Artifacts}: Exemplar log entries, synthetic benchmark dataset, and context graph examples provided (Appendix B)
+    \item[$\times$] \textbf{Code Availability}: Production code is proprietary; replication guidance and pseudocode provided
+    \item[$\times$] \textbf{Data Availability}: Full handoff logs and context graphs are proprietary; sanitized examples and schema documented (Appendix B)
+    \item[$\times$] \textbf{Model Weights}: LLM fine-tuning data not available; uses off-the-shelf models (Claude 4.5 Sonnet, Claude 3 Opus)
+\end{itemize}
+
+\textbf{Replication Feasibility}: A skilled engineer can reproduce the core methodology (parallel orchestration via blocking gates) using any LLM backend and graph store, as the innovation is protocol-level rather than implementation-specific.
