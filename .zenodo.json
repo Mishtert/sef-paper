@@ -1,0 +1,28 @@
+{
+  "title": "Companion data and source for: SEF: A Multi-Agent Orchestration Framework for Parallel SDLC Execution",
+  "upload_type": "dataset",
+  "description": "<p>Companion repository for the preprint <em>SEF: A Multi-Agent Orchestration Framework for Parallel SDLC Execution</em> (doi:10.5281/zenodo.18410037).</p><p>Contents: the preprint PDF, its LaTeX source, and the two 20-item synthetic acceptance-criteria datasets used for the validation gate calibration in Section 7 of the paper.</p><p>The SEF production code, full handoff logs and context graphs are proprietary and are not included.</p>",
+  "creators": [
+    {
+      "name": "T, Mishtert",
+      "orcid": "0009-0000-0060-0610"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "multi-agent systems",
+    "software development lifecycle",
+    "Model Context Protocol",
+    "AI-assisted software engineering",
+    "acceptance criteria"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.18410037",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ]
+}
