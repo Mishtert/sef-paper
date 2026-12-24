@@ -1,13 +1,15 @@
 # SEF: A Multi-Agent Orchestration Framework for Parallel SDLC Execution
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18410037.svg)](https://doi.org/10.5281/zenodo.18410037)
+[![Paper DOI](https://img.shields.io/badge/Paper_DOI-10.5281%2Fzenodo.18410037-blue)](https://doi.org/10.5281/zenodo.18410037)
+[![Data DOI](https://img.shields.io/badge/Data_DOI-10.5281%2Fzenodo.25613401-blue)](https://doi.org/10.5281/zenodo.25613401)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--0060--0610-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0000-0060-0610)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 Companion repository for the preprint by Mishtert T (Zenodo, 2026).
 
 - Paper: [paper/sef-framework-2026-mishter.pdf](paper/sef-framework-2026-mishter.pdf)
-- DOI: [https://doi.org/10.5281/zenodo.18410037](https://doi.org/10.5281/zenodo.18410037)
+- Paper DOI: [https://doi.org/10.5281/zenodo.18410037](https://doi.org/10.5281/zenodo.18410037)
+- This repository, archived on Zenodo: [https://doi.org/10.5281/zenodo.25613401](https://doi.org/10.5281/zenodo.25613401)
 
 ## Abstract
 
